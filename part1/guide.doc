@@ -1,0 +1,39 @@
+/*
+===========================================
+   STEP-BY-STEP EXPLANATION OF THIS SCRIPT
+===========================================
+
+1. Load helper functions from "function.inc.php".
+
+2. Check if the user passed a `city` parameter in the URL.
+   Example: index.php?city=Delhi
+
+3. Load `index.json` file (which contains all city metadata).
+   Each city has "city" and "filename".
+
+4. Find the correct filename for the requested city.
+
+5. Open the compressed data file (.bz2) for that city.
+   Decode the JSON and extract the "results" array.
+
+6. Initialize an empty `$stats` array.
+
+7. Loop through all measurements:
+   - Only consider records where parameter = "pm25".
+   - Extract the "YYYY-MM" (month) from the date.
+   - Group all pm25 values by month.
+
+8. In the HTML section:
+   - If no city is provided, show an error message.
+   - If stats are available, show them inside a Tailwind-styled table.
+
+9. Each table row shows:
+   - Month (YYYY-MM)
+   - Average pm25 value for that month
+
+10. Footer is included at the end for consistent layout.
+
+===========================================
+   END OF EXPLANATION
+===========================================
+*/
